@@ -14,6 +14,24 @@ waste, and a degree bound nobody enforced.
 
 ---
 
+## Curve status · Dec 2026
+
+Reviewed **12 December 2026**. These entries record policy and advisory status. They do not disclose an attack.
+
+### OFFICIAL ACTION
+
+- **NSA · 2 December:** National Security Systems must accelerate their move to post-quantum cryptography. The advisory's inventory step flags elliptic curves other than **P-384 and P-521** for ECDH or ECDSA, and separately flags EdDSA and pairing-based cryptography. Those two exceptions apply to that inventory wording; they are not post-quantum protection. **RSA-3072 or P-384** are named as interim classical roots. [NSA press release][nsa] · [advisory, §§1–3][nsa-pdf]
+- **Chrome · 3 December, clarified 11 December:** From **15 March 2027**, Chrome intends to reject chains to a **Chrome Root Store** root if **any CA key**, including an intermediate, uses **ECDSA P-256 (secp256r1)**. Affected sites will show a full-page certificate warning. Replacement chains must have no P-256 CA key; CNSA 1.0 compliance is preferred. **Leaf P-256 keys are encouraged to migrate but are not blocked by this rule. Locally trusted private PKIs are excluded.** Chrome recommends hybrid **X25519MLKEM768** and plans Merkle Tree Certificate support in early 2027. It identifies no specific finding behind this policy. [Chrome announcement][chrome] · [Root Program scope][chrome-scope]
+- **Ethereum Foundation · 6 December:** “BN254 should now be treated as insecure, including against classical, non-quantum attackers.” The warning publishes no attack, cost, or security level. It states that Ethereum L1 and ordinary wallets are unaffected. [EF warning][ef]
+
+### REPORTED
+
+The **New York Times** reported on 7 December that an unnamed source described a weakness in a weaker form of elliptic-curve cryptography. The curve was not named. Neither AI lab has confirmed that detail. [Original report][nyt] · [NYT reporting republished by the Inquirer, 8 December][nyt-copy]
+
+### NOT NAMED
+
+**Anthropic and OpenAI's 5 December joint statement** says tests of unreleased models found weaknesses in some internet cryptography. It names no affected curve or algorithm. **secp256k1 and BLS12-381 are not named as affected curves in that statement or the EF warning.** “Not named” is not a security guarantee. [Joint statement][joint]
+
 ## What It Is
 
 Three polynomial commitment schemes, all committing to the same polynomial over `Fr`, the scalar
@@ -46,7 +64,8 @@ PLONK-shaped protocol) and the STARK family (FRI) are.
   value pairs, and Fiat-Shamir challenges.
 
 **Security model.** All three are implemented in their **binding, non-hiding** form. Hiding
-variants add blinding terms; hiding is not what this page is about and is named as out of scope
+variants add blinding terms. Binding depends on each concrete scheme's assumptions; a successful
+example is not a security assessment. Hiding is not what this page is about and is named as out of scope
 rather than left to be assumed. Randomness comes from the browser CSPRNG. Nothing is persisted and
 there is no backend.
 
@@ -114,8 +133,13 @@ coefficient-basis, non-hiding, with FRI parameters chosen for page responsivenes
 security target. For real work use `c-kzg-4844`, `arkworks`, `halo2`, or `winterfell`.
 
 **Do NOT use KZG at all** if you cannot point at a specific ceremony and say who ran it and why you
-believe at least one participant destroyed their contribution. Exhibit 4 exists because that
-sentence is the entire security argument, and no transcript can supply it for you.
+believe at least one participant destroyed their contribution. This setup assumption is necessary,
+but binding also depends on the concrete curve and protocol assumptions, input validation, and
+implementation. A verifying transcript does not establish secret destruction or current curve security.
+
+**December 2026 scope.** This lab uses BLS12-381. It is **NOT NAMED** as affected in the Ethereum
+Foundation's BN254 warning or the AI labs' joint statement. Non-naming is not a security guarantee.
+The shared notice above separates the official warning, reporting, and what has not been named.
 
 ---
 
@@ -206,6 +230,11 @@ and the project now presents itself as Miden with no mention of Polygon ([miden.
 known quantum attack beyond Grover, but not proved.
 
 ---
+
+## Further reading
+
+- [Curve status · Dec 2026 — shared dated notice and source links](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md).
+- [Ethereum Foundation, BN254 security warning (6 December 2026)](https://blog.ethereum.org/2026/12/06/bn254-security-warning) — **OFFICIAL ACTION**; the warning does not name BLS12-381.
 
 ## How to Run Locally
 
@@ -310,3 +339,13 @@ one pairing per power to audit, which is why the degree-128 option takes a few s
 *One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+[nsa]: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
+[nsa-pdf]: https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF
+[nsa-copy]: https://omb.report/downloads/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-national-security-systems-national-security-agency-central-security-service-press-relea/pdf
+[chrome]: https://blog.google/security/keeping-https-connections-safe-in-chrome/
+[chrome-scope]: https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o
+[ef]: https://blog.ethereum.org/2026/12/06/bn254-security-warning
+[nyt]: https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html
+[nyt-copy]: https://www.inquirer.com/news/nation-world/ai-national-security-break-encryption-elliptic-curve-cryptography-anthropic-openai-china-20261208.html
+[joint]: https://www.anthropic.com/news/joint-statement-cryptography

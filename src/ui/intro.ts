@@ -19,10 +19,19 @@ export function heroSection(): HTMLElement {
       el('span', { class: 'cl-hero-why-label', text: 'WHY IT MATTERS' }),
       el('p', {
         class: 'cl-hero-why-text',
-        text: 'Every modern proof system - the ones securing rollups holding billions - rests on a polynomial commitment. The fastest of the three needs a ceremony nobody can audit for the one thing that matters, and the check that catches the other failure here is the one protocols forget to run.',
+        text: 'Polynomial commitments support many proof systems. Their security depends on the chosen curve or hash, protocol assumptions, and setup where required. This lab uses BLS12-381: NOT NAMED in the Ethereum Foundation\'s BN254 warning. Non-naming is not a security guarantee.',
       }),
     ]),
   ])
+  const template = document.querySelector<HTMLTemplateElement>('#curve-status-template')
+  if (template) header.appendChild(template.content.cloneNode(true))
+  header.querySelector('#curve-status-dismiss')?.addEventListener('click', () => {
+    const notice = header.querySelector<HTMLElement>('#curve-status-2026-12')
+    if (notice) notice.hidden = true
+    const heading = header.querySelector('h1')
+    heading?.setAttribute('tabindex', '-1')
+    heading?.focus()
+  })
   return header
 }
 
@@ -43,7 +52,7 @@ export function introCard(): HTMLElement {
     panel(
       'Notation, once',
       para(
-        'Two pieces of shorthand run through the whole page. `[x]1` means "the number x hidden in the first group": the elliptic-curve point you get by adding the generator of G1 to itself x times. `[x]2` is the same thing in the second group, G2. Both are one-way - you can compute `[x]1` from x, and you cannot get x back out - which is exactly what makes them useful for hiding a value while still being able to check equations about it.',
+        'Two pieces of shorthand run through the whole page. `[x]1` means "the number x hidden in the first group": the elliptic-curve point you get by adding the generator of G1 to itself x times. `[x]2` is the same thing in the second group, G2. Computing `[x]1` from x is easy. Recovering x is assumed to be hard for the chosen parameters; it is not impossible by definition. That assumption needs a separate assessment from checking the equations. See the dated curve notice.',
       ),
       para(
         'So `C = [p(tau)]1` reads as "the commitment is the polynomial\'s value at the secret point tau, hidden in G1". Everything else is arithmetic on those hidden values.',
@@ -159,9 +168,12 @@ export function failureCodeCard(): HTMLElement {
 }
 
 export function scriptureFooter(): HTMLElement {
-  return el('footer', { class: 'scripture-footer' }, [
+  const footer = el('footer', { class: 'scripture-footer' }, [
     el('p', {
       text: 'So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31',
     }),
   ])
+  const reading = document.querySelector<HTMLTemplateElement>('#curve-reading-template')
+  if (reading) footer.prepend(reading.content.cloneNode(true))
+  return footer
 }

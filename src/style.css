@@ -875,3 +875,15 @@ details.deep p:last-child {
 }
 /* Proof encodings remain readable without widening the page on phones. */
 .batch-bytes { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* The dated notice is shared copy, separate from the lesson's arithmetic. */
+.curve-status-notice{flex:1 1 100%;width:100%;min-width:0;border:1px solid var(--line-strong);border-radius:10px;padding:1rem;background:var(--surface);color:var(--text);line-height:1.6;}
+.curve-status-notice[hidden]{display:none;}
+.curve-status-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.curve-status-heading h2{margin:0;font-size:1.2rem;}
+#app .curve-status-dismiss{font:inherit;line-height:1.4;min-height:44px;max-width:100%;padding:.5rem .75rem;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface-2);color:var(--text);cursor:pointer;white-space:normal;}
+.curve-status-notice h3{font-size:.95rem;margin:1rem 0 .4rem;}
+.curve-status-notice ul,.curve-reading ul{padding-left:1.4rem;}
+.curve-status-notice li+li,.curve-reading li+li{margin-top:.75rem;}
+.curve-status-notice a,.curve-reading a{overflow-wrap:anywhere;}
+.curve-reading{color:var(--text);text-align:left;}

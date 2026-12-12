@@ -108,7 +108,7 @@ export function actCompare(): HTMLElement {
         allOk ? 'ok' : 'alarm',
         allOk ? 'ALL THREE VERIFIED' : 'A SCHEME FAILED',
         allOk
-          ? 'Three different commitment schemes, one polynomial, one opening point, three proofs that all check out. What differs is the price: what you have to trust, how many bytes travel, how much work the verifier does, and whether a quantum computer ends it.'
+          ? 'The commitment schemes verified their example openings. Their assumptions, parameters, setup, proof sizes and verifier work differ. Successful checks here do not establish security; consult the dated curve notice.'
           : 'One of the three did not verify. Treat that as a bug in this page rather than a result about the scheme.',
       )
     }),
