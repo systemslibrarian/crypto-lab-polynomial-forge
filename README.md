@@ -213,6 +213,11 @@ omission as a rejection would misrepresent what a real verifier experiences, whi
   ceremony with more than 140,000 participants. This lab's KZG verification is pinned against all
   122 published `verify_kzg_proof` vectors from that specification, and against the mainnet
   ceremony output itself.
+  [Kardas and Kiraz, ePrint 2026/3230](https://opencryptology.org/2026/3230) (6 December 2026 preprint)
+  distinguish two requirements: at least one contributor must keep their secret private and erase
+  it after use, and recovering the setup secret from the published data must remain computationally
+  infeasible. The paper estimates costs under a weakened discrete-log assumption for Ethereum’s
+  BLS12-381 setup; it does not demonstrate recovery. This is separate from the BN254 advisory above.
 - **PLONK and its descendants** (Halo2, Plonky, Aztec, zkSync, Scroll) use KZG or IPA as the
   commitment under a polynomial IOP. Swapping the commitment is how Halo removed the trusted setup.
 - **STARKs** (StarkWare, Miden, RISC Zero, Winterfell) use FRI, which is why
