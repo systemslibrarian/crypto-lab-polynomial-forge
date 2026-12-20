@@ -160,7 +160,7 @@ export function actCompare(): HTMLElement {
         'To open at z, form q(X) = (p(X) − y)/(X − z) — the same division as Act 2, for the same reason — and prove q is low degree. That proof folds q in half repeatedly, each round replacing q with a random combination of its even and odd parts, until what is left is small enough to send outright. The verifier spot-checks that each layer really is the fold of the one before it.',
       ),
       para(
-        'Nothing here rests on a discrete log or a pairing, only on a hash. That is why FRI is the only row in the table whose post-quantum security is even conjectured: it rests on hash functions, and no quantum attack beyond Grover is known. Grover halves the effective security of a hash; it does not break the construction the way Shor breaks a discrete log.',
+        'Quantum computers exist today. Q-Day would require much more powerful, fault-tolerant hardware capable of compromising deployed public-key systems. Nothing here rests on a discrete log or a pairing, only on a hash. That is why FRI is the only row in the table whose post-quantum security is even conjectured: it rests on hash functions, and no quantum attack beyond Grover is known. Grover halves the effective security of a hash; it does not break the construction the way Shor breaks a discrete log.',
       ),
       para('crypto-lab-stark-tower runs FRI in its usual setting, as the engine of a STARK.'),
     ),
