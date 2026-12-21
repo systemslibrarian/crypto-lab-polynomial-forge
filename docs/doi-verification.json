@@ -1,0 +1,41 @@
+{
+  "checkedUtc": "2026-12-21T15:16:43.819135+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.1007/978-3-642-17373-8_11",
+      "crossrefDoi": "10.1007/978-3-642-17373-8_11",
+      "title": "Constant-Size Commitments to Polynomials and Their Applications",
+      "authors": [
+        "Aniket Kate",
+        "Gregory M. Zaverucha",
+        "Ian Goldberg"
+      ],
+      "year": 2010,
+      "publisher": "Springer Berlin Heidelberg",
+      "venue": "ASIACRYPT 2010, pp. 177–194",
+      "crossrefPages": "177-194",
+      "officialSource": "https://link.springer.com/chapter/10.1007/978-3-642-17373-8_11",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-642-17373-8_11",
+      "catalogId": "CL16010",
+      "catalogRowAtCheck": 40942,
+      "citation": "Aniket Kate, Gregory M. Zaverucha, Ian Goldberg. Constant-Size Commitments to Polynomials and Their Applications. ASIACRYPT 2010, pp. 177–194, 2010."
+    },
+    {
+      "catalogId": "CL18621",
+      "catalogRowAtCheck": 43654,
+      "doi": "10.6028/NIST.FIPS.180-4",
+      "crossrefDoi": "10.6028/nist.fips.180-4",
+      "title": "Secure hash standard",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": "2015",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
+      "note": null
+    }
+  ]
+}

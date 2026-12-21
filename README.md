@@ -236,7 +236,7 @@ known quantum attack beyond Grover, but not proved.
 
 ---
 
-## Further reading
+## Curve status sources
 
 - [Curve status · Dec 2026 — shared dated notice and source links](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md).
 - [Ethereum Foundation, BN254 security warning (6 December 2026)](https://blog.ethereum.org/2026/12/06/bn254-security-warning) — **OFFICIAL ACTION**; the warning does not name BLS12-381.
@@ -354,3 +354,14 @@ one pairing per power to audit, which is why the degree-128 option takes a few s
 [nyt]: https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html
 [nyt-copy]: https://www.inquirer.com/news/nation-world/ai-national-security-break-encryption-elliptic-curve-cryptography-anthropic-openai-china-20261208.html
 [joint]: https://www.anthropic.com/news/joint-statement-cryptography
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **KZG commitment construction.** Aniket Kate, Gregory M. Zaverucha, Ian Goldberg. Constant-Size Commitments to Polynomials and Their Applications. ASIACRYPT 2010, pp. 177–194, 2010. [doi:10.1007/978-3-642-17373-8_11](https://doi.org/10.1007/978-3-642-17373-8_11). The original polynomial-commitment construction paper.
+- **SHA-256 component.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The defining hash-function specification for the local component.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
