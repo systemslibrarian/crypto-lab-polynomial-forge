@@ -94,53 +94,53 @@ body {
   outline: none;
 }
 
-#app p {
+#app p:where(:not(#challenge *)) {
   margin: 0 0 0.9rem;
   color: var(--text-dim);
   max-width: 78ch;
 }
 
-#app h2,
-#app h3,
-#app h4 {
+#app h2:where(:not(#challenge *)),
+#app h3:where(:not(#challenge *)),
+#app h4:where(:not(#challenge *)) {
   color: var(--text);
   line-height: 1.25;
   margin: 0 0 0.5rem;
 }
 
-#app h2 {
+#app h2:where(:not(#challenge *)) {
   font-size: clamp(1.15rem, 2.2vw, 1.5rem);
 }
 
-#app h3 {
+#app h3:where(:not(#challenge *)) {
   font-size: 1.05rem;
 }
 
-#app h4 {
+#app h4:where(:not(#challenge *)) {
   font-size: 0.95rem;
 }
 
-#app strong {
+#app strong:where(:not(#challenge *)) {
   color: var(--text);
 }
 
-#app a {
+#app a:where(:not(#challenge *)) {
   color: var(--accent-bright);
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
 
-#app a:hover {
+#app a:hover:where(:not(#challenge *)) {
   color: var(--text);
 }
 
-#app code,
+#app code:where(:not(#challenge *)),
 #app .mono {
   font-family: var(--mono);
   font-size: 0.92em;
 }
 
-#app code {
+#app code:where(:not(#challenge *)) {
   background-color: var(--surface-3);
   border: 1px solid var(--line);
   border-radius: 5px;
@@ -315,10 +315,10 @@ body {
   color: var(--text-dim);
 }
 
-#app input[type='text'],
-#app input[type='number'],
-#app select,
-#app textarea {
+#app input[type='text']:where(:not(#challenge *)),
+#app input[type='number']:where(:not(#challenge *)),
+#app select:where(:not(#challenge *)),
+#app textarea:where(:not(#challenge *)) {
   font-family: var(--mono);
   font-size: 0.92rem;
   background-color: var(--surface);
@@ -329,7 +329,7 @@ body {
   min-height: 2.4rem;
 }
 
-#app select {
+#app select:where(:not(#challenge *)) {
   /* A styled select needs its own chevron once the native one is removed. */
   appearance: none;
   padding-right: 2rem;
@@ -339,29 +339,29 @@ body {
   background-size: 1rem 1rem;
 }
 
-#app input[type='range'] {
+#app input[type='range']:where(:not(#challenge *)) {
   accent-color: var(--accent);
   min-height: 2.4rem;
   width: 100%;
 }
 
-#app input:focus-visible,
-#app select:focus-visible,
-#app textarea:focus-visible,
-#app button:focus-visible,
-#app summary:focus-visible,
-#app a:focus-visible,
-#app [tabindex]:focus-visible {
+#app input:focus-visible:where(:not(#challenge *)),
+#app select:focus-visible:where(:not(#challenge *)),
+#app textarea:focus-visible:where(:not(#challenge *)),
+#app button:focus-visible:where(:not(#challenge *)),
+#app summary:focus-visible:where(:not(#challenge *)),
+#app a:focus-visible:where(:not(#challenge *)),
+#app [tabindex]:focus-visible:where(:not(#challenge *)) {
   outline: 3px solid var(--accent-bright);
   outline-offset: 2px;
 }
 
-#app input[aria-invalid='true'] {
+#app input[aria-invalid='true']:where(:not(#challenge *)) {
   border-color: var(--alarm);
   border-width: 2px;
 }
 
-#app button {
+#app button:where(:not(#challenge *)) {
   font-family: var(--sans);
   font-size: 0.85rem;
   font-weight: 600;
@@ -375,18 +375,18 @@ body {
   cursor: pointer;
 }
 
-#app button:hover:not(:disabled) {
+#app button:hover:not(:disabled):where(:not(#challenge *)) {
   background-color: var(--surface-3);
   border-color: var(--accent-bright);
 }
 
-#app button:disabled {
+#app button:disabled:where(:not(#challenge *)) {
   cursor: not-allowed;
   color: var(--text-muted);
   border-color: var(--line);
 }
 
-#app button.primary {
+#app button.primary:where(:not(#challenge *)) {
   background-color: var(--accent);
   color: var(--accent-ink);
   /* Deliberately NOT the same colour as the fill: a border matching its own
@@ -394,19 +394,19 @@ body {
   border-color: var(--accent-bright);
 }
 
-#app button.primary:hover:not(:disabled) {
+#app button.primary:hover:not(:disabled):where(:not(#challenge *)) {
   background-color: var(--accent-bright);
   color: var(--accent-ink);
   border-color: var(--text);
 }
 
-#app button.danger {
+#app button.danger:where(:not(#challenge *)) {
   background-color: var(--alarm);
   color: var(--alarm-ink);
   border-color: #ffb0bb;
 }
 
-#app button.danger:hover:not(:disabled) {
+#app button.danger:hover:not(:disabled):where(:not(#challenge *)) {
   background-color: #ffb0bb;
   color: var(--alarm-ink);
   border-color: var(--text);
@@ -432,7 +432,7 @@ body {
   flex-wrap: wrap;
 }
 
-#app input[type='checkbox'] {
+#app input[type='checkbox']:where(:not(#challenge *)) {
   width: 1.15rem;
   height: 1.15rem;
   accent-color: var(--accent);
@@ -609,13 +609,13 @@ body {
 
 /* ---------- tables ---------- */
 
-#app table {
+#app table:where(:not(#challenge *)) {
   border-collapse: collapse;
   width: 100%;
   font-size: 0.86rem;
 }
 
-#app caption {
+#app caption:where(:not(#challenge *)) {
   caption-side: top;
   text-align: left;
   font-size: 0.8rem;
@@ -623,15 +623,15 @@ body {
   padding: 0.5rem 0.7rem;
 }
 
-#app th,
-#app td {
+#app th:where(:not(#challenge *)),
+#app td:where(:not(#challenge *)) {
   border-bottom: 1px solid var(--line);
   padding: 0.4rem 0.7rem;
   text-align: left;
   vertical-align: top;
 }
 
-#app th {
+#app th:where(:not(#challenge *)) {
   color: var(--text);
   font-weight: 700;
   font-size: 0.78rem;
@@ -639,18 +639,18 @@ body {
   white-space: nowrap;
 }
 
-#app td {
+#app td:where(:not(#challenge *)) {
   color: var(--text-dim);
   font-family: var(--mono);
 }
 
-#app td.num {
+#app td.num:where(:not(#challenge *)) {
   text-align: right;
   white-space: nowrap;
 }
 
-#app tbody tr:last-child th,
-#app tbody tr:last-child td {
+#app tbody tr:last-child th:where(:not(#challenge *)),
+#app tbody tr:last-child td:where(:not(#challenge *)) {
   border-bottom: none;
 }
 
@@ -821,14 +821,14 @@ details.deep p:last-child {
 
 /* ---------- lists ---------- */
 
-#app ul,
-#app ol {
+#app ul:where(:not(#challenge *)),
+#app ol:where(:not(#challenge *)) {
   color: var(--text-dim);
   max-width: 78ch;
   padding-left: 1.2rem;
 }
 
-#app li {
+#app li:where(:not(#challenge *)) {
   margin-bottom: 0.35rem;
 }
 
@@ -904,3 +904,49 @@ details.deep p:last-child {
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ---------- Student Challenge (the shared panel brings its own stylesheet) ---------- */
+
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent-bright);
+  --student-accent-ink: var(--accent-ink);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface);
+  --student-surface: var(--surface-2);
+  --student-surface-2: var(--surface);
+  --student-surface-3: var(--surface-3);
+  --student-border: var(--line);
+  --student-border-strong: var(--line-strong);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-muted);
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: var(--surface-3);
+  --student-ok: var(--ok);
+  --student-ok-bg: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warn);
+  --student-warning-bg: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --student-alarm: var(--alarm);
+  --student-alarm-bg: color-mix(in srgb, var(--alarm) 12%, var(--surface));
+  --student-alarm-ink: var(--text);
+  --student-mono: var(--mono);
+  --student-display: var(--sans);
+  /* The box of an exhibit: the same fill, border, radius and padding as section.card. */
+  background-color: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(0.9rem, 2.4vw, 1.4rem);
+  margin: 0 0 1.25rem;
+  /* The sticky site header must not cover the panel's title when a link opens it. */
+  scroll-margin-top: 5rem;
+}
+
+/* The worked solution is one block of code, not a row of inline snippets. */
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+/* The game record has its own boxes, so its values need no chip of their own. */
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
+/* Some code fonts draw ->, <= and == as one sign, which a beginner cannot type. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }

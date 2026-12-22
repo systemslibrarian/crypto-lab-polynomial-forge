@@ -16,7 +16,7 @@ import {
  * green gate says nothing about how much of the page it looked at - and a
  * refactor that dropped half the drive would still be green, just faster.
  */
-const EXPECTED_SCANS = 32;
+const EXPECTED_SCANS = 34;
 
 /**
  * WCAG 2.1 A/AA regression gate.
@@ -40,8 +40,9 @@ const EXPECTED_SCANS = 32;
  * whose every opening is accepted with no failure code available - the second
  * alarm state; the same witness refused with
  * DEGREE_EXCEEDED once enforcement is switched on; all three commitment
- * schemes measured into the comparison table; three hover states; and three
- * focus rings. Every one of those is scanned at desktop and phone width.
+ * schemes measured into the comparison table; three hover states; three
+ * focus rings; and the Challenge, once finished and once stopped by an error.
+ * Every one of those is scanned at desktop and phone width.
  *
  * See `gate.ts` for why nothing is injected into the page, why no disclosure is
  * opened from script, why the lab's shipped defaults are asserted rather than

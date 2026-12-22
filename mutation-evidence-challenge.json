@@ -1,0 +1,304 @@
+{
+  "recordedAt": "2026-12-22T19:58:01.470Z",
+  "testFile": "src/challenge/premature-batch.test.ts",
+  "sourceSha256": "e7d0959a7e9fe54781b257d05e7f2d81b172d7f2ab4081bd243634b0d47bb8b8",
+  "baselineArtifactSha256": "9ae77650e8815b2cb49a3a93747e6dfc4285e4d66be6702f0e977a9dfc8c2183",
+  "restoredArtifactSha256": "9ae77650e8815b2cb49a3a93747e6dfc4285e4d66be6702f0e977a9dfc8c2183",
+  "mutations": [
+    {
+      "name": "the premature verdict is ignored",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "0c0866ef825c8ed4c4760bbf34ba1742234fe2e632422ff98dbd6b40fb38141e",
+      "failedTest": "needs premature acceptance, two false claims and a proof-bound refusal, each on its own"
+    },
+    {
+      "name": "a true first claim counts as false",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "c6cb189b9a3838422eb7596989edafd4a0c93c5d06d3fbb630db5f0385c6212d",
+      "failedTest": "needs premature acceptance, two false claims and a proof-bound refusal, each on its own"
+    },
+    {
+      "name": "a true second claim counts as false",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "ee49551d371ba5e40e51c9f8c50b5c63ba09d98cd8605adeea7ed10d611abbbf",
+      "failedTest": "needs premature acceptance, two false claims and a proof-bound refusal, each on its own"
+    },
+    {
+      "name": "the proof-bound verdict is ignored",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "f8ceb5093fd22c40cff397e79bcbd88928fd7d40353fbe9513df7b80ecb9907e",
+      "failedTest": "needs premature acceptance, two false claims and a proof-bound refusal, each on its own"
+    },
+    {
+      "name": "premature acceptance is dropped from the win",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "a1852c6aeafea8c9084327def5473ad3b183d83b51ec7e92e66bf90386f28ed6",
+      "failedTest": "needs premature acceptance, two false claims and a proof-bound refusal, each on its own"
+    },
+    {
+      "name": "the first false claim is dropped from the win",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "d29208a0a3a3ec97efa59df367d72baae9b63a800dc5e640a590709a7f96c3c8",
+      "failedTest": "needs premature acceptance, two false claims and a proof-bound refusal, each on its own"
+    },
+    {
+      "name": "the second false claim is dropped from the win",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "fb05a801a2e4941156cd2de6e10aaab5dd1be4045cdfcb394dda960311ba5d77",
+      "failedTest": "needs premature acceptance, two false claims and a proof-bound refusal, each on its own"
+    },
+    {
+      "name": "the proof-bound refusal is dropped from the win",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "cbf397b96146668c80d773dab2ce6a26ba8374aa3ce18d750c693e306f3b7b37",
+      "failedTest": "needs premature acceptance, two false claims and a proof-bound refusal, each on its own"
+    },
+    {
+      "name": "the proof-bound verifier leaves the proof points out",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "f2e6c6a64eb33479fd0563f15dc93b3445e3b6a831321e2ed605c630d9a396b4",
+      "failedTest": "is won by the solution in fresh games and never by the starter, the honest proofs or weight one"
+    },
+    {
+      "name": "the premature verifier hashes the proof points too",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "afdb34fe369627e1874dc3013b017c0a696784fa2beece1e44c393c3319ffb1a",
+      "failedTest": "is won by the solution in fresh games and never by the starter, the honest proofs or weight one"
+    },
+    {
+      "name": "claim() returns a weight from another transcript",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "b5bec8d202a1ac720b46698d92cb31fd634fa8d85174eb403b5aa0c3fd7cf1f9",
+      "failedTest": "reproduces the py_ecc fixture and the published EIP-4844 setup"
+    },
+    {
+      "name": "claim() returns the weight for the values swapped",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "2b0093bd45d753daf1c0f376ffa58c1aec5f131e520e23081d6bf5dc15df7a59",
+      "failedTest": "is won by the solution in fresh games and never by the starter, the honest proofs or weight one"
+    },
+    {
+      "name": "the judge uses other values than the claimed ones",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "66776894eb6707cd2c260d078c78ae49566b9f579d6208bf85e9f565c9bd6a43",
+      "failedTest": "is won by the solution in fresh games and never by the starter, the honest proofs or weight one"
+    },
+    {
+      "name": "the openings use another commitment",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "0164b31a098222c9d6d99025466700b2563c0f5c74b9c87ae0468eb32f882402",
+      "failedTest": "reproduces the py_ecc fixture and the published EIP-4844 setup"
+    },
+    {
+      "name": "each opening alone is checked with the true value",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "96978e8ce31eb1cdf9d4a4e125ea38a17e3d4827dbd3ae0b5ba419d6c530e0cf",
+      "failedTest": "records both batch verdicts, both weights and each opening alone with the result"
+    },
+    {
+      "name": "the true values come from the wrong point",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "e93688b1d57a74c9c01e2ce55266d8b30d0017d63335c013a9f46b9028ad9476",
+      "failedTest": "reproduces the py_ecc fixture and the published EIP-4844 setup"
+    },
+    {
+      "name": "every game has the same tau",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "c6d4fa31c3e28e4493e6b8edd968c00c5719fc428a7cf0f27e4137a8ea9594fe",
+      "failedTest": "draws a new setup, polynomial and pair of points for every game"
+    },
+    {
+      "name": "every game has the same polynomial",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "81d790cd5fbce3552b1417cf38c5b16a4124aa453c0323055dcbd50154aa81a9",
+      "failedTest": "draws a new setup, polynomial and pair of points for every game"
+    },
+    {
+      "name": "the points come from a tiny range",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "ba4232d755151a6bae9dafd6e2788aa20c54fdf6a979af4e64aaeeb9ae3e9127",
+      "failedTest": "draws a new setup, polynomial and pair of points for every game"
+    },
+    {
+      "name": "the points leave their range",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "ef67acd9edc345bf1dd4a49df87d9a4ccb55d4f3f31a0431fb56635fe40b91f5",
+      "failedTest": "draws a new setup, polynomial and pair of points for every game"
+    },
+    {
+      "name": "the two points may be equal",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "0014f311099cf24b64b0c4aa1fdbfa11d1302613e45dfc872a7088459dc692ed",
+      "failedTest": "draws a new setup, polynomial and pair of points for every game"
+    },
+    {
+      "name": "the setup loses its last point",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "33a40a8ad95d59d1d0d11ad4dc38d1e573856e309740d7a852bbdd898203c1aa",
+      "failedTest": "pins the limits, the setup size and what info() discloses"
+    },
+    {
+      "name": "info() shows another commitment",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "23296183db0f01e2ed11d75fb25d4d1181b8029c94c266ab428b2a793bd11019",
+      "failedTest": "pins the limits, the setup size and what info() discloses"
+    },
+    {
+      "name": "info() shows z1 twice",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "0b09db77a3e7a3d150cb2c27b4afd2419fae883b5669551c6ff3d99f97b2def7",
+      "failedTest": "pins the limits, the setup size and what info() discloses"
+    },
+    {
+      "name": "info() shows the wrong true value",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "2d08328dbb580a35572b038dfd0126e26c3612efcbb264f2a2b098ce2a63c409",
+      "failedTest": "pins the limits, the setup size and what info() discloses"
+    },
+    {
+      "name": "info() shows the wrong honest proof",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "d4261e7fa087148c065bb9be2eb5eafab066479909b700cd99da83dc8132ef0b",
+      "failedTest": "pins the limits, the setup size and what info() discloses"
+    },
+    {
+      "name": "a larger polynomial than the page says",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "efe6a633c44cb715d5a5d426e1f940d2ce588477d672f443469387bfc86803ad",
+      "failedTest": "pins the limits, the setup size and what info() discloses"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "e1bce976f08ca24f07fa0c8fcff5d927060cba686849a58b35c557d0d461c34b",
+      "failedTest": "pins the limits, the setup size and what info() discloses"
+    },
+    {
+      "name": "more claims than the page says",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "2c2a3bb7f6422f503f5b7220fc7cfb57f300dcc3ba66be30074f1b50ce863a70",
+      "failedTest": "pins the limits, the setup size and what info() discloses"
+    },
+    {
+      "name": "a wider point range than the page says",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "949e624c50d658efd6f1f23380057474387c76cefd56eb7eaa7aef8aa0822207",
+      "failedTest": "pins the limits, the setup size and what info() discloses"
+    },
+    {
+      "name": "the free-call limit is not enforced",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "91101b3c05bfc121485b18bd16c23976613647883a1748b4b7e708588bb081f3",
+      "failedTest": "stops the game on a wrong answer shape, bad arguments or too many calls"
+    },
+    {
+      "name": "a second claim is allowed",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "88cf90ed3e7bd150e31dcc823e4d1ecfe333a0ca959de49b94ae9af9111f0ac6",
+      "failedTest": "refuses a second claim, so a program cannot redraw the weight"
+    },
+    {
+      "name": "claim() is a free call",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "abd1e0465943dbae20d178f09cdee0277f49f1899b99d1719fe458d932dcf5ea",
+      "failedTest": "refuses a second claim, so a program cannot redraw the weight"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "fdffb2c62526e2f338ca0513d338b951244e4d5c06ee7e297374990fb70247c0",
+      "failedTest": "stops the game on a wrong answer shape, bad arguments or too many calls"
+    },
+    {
+      "name": "a scalar of the wrong length is read anyway",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "0fd84a5a43b3972fe9e5a381931083fedf641b11a04def5fc8af5830fc010a4a",
+      "failedTest": "stops the game on a wrong answer shape, bad arguments or too many calls"
+    },
+    {
+      "name": "a scalar at or above r becomes zero",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "df30f886ec8276379ac7a96f8da25fbc2b0a74abd0621e2c18bf7622df07b93b",
+      "failedTest": "stops the game on a wrong answer shape, bad arguments or too many calls"
+    },
+    {
+      "name": "a short point is not named as too short",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "2c125b128849a2cc00f332c82302baf45775c75110fee5c021a8a1b3d06063a7",
+      "failedTest": "stops the game on a wrong answer shape, bad arguments or too many calls"
+    },
+    {
+      "name": "bytes that are not a point become the generator",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "acb2759b600199d95168e0493f7779e2f7dc1888992b67a29fcde39519131463",
+      "failedTest": "stops the game on a wrong answer shape, bad arguments or too many calls"
+    },
+    {
+      "name": "an answer with extra keys is accepted",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "8e201c422e916954500d2e09ac9ad6888a2a4e10aca8a1a968f9220ea7bf43c7",
+      "failedTest": "stops the game on a wrong answer shape, bad arguments or too many calls"
+    },
+    {
+      "name": "an answer without a claim is judged",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "a78d0977e656dae6a52fc8ebdf3d59944dc40d486ab4de1834126d0eb3472527",
+      "failedTest": "stops the game on a wrong answer shape, bad arguments or too many calls"
+    },
+    {
+      "name": "a call with too many arguments is read anyway",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "21a1e49f6d7b76a09711f60ac1089298a860c6c0a45d97a436fc8675cd7a4560",
+      "failedTest": "stops the game on a wrong answer shape, bad arguments or too many calls"
+    },
+    {
+      "name": "add() subtracts",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "5c8f77e1821821ab98ae394572b6146e13864527f0858f97a461a37ab5740f64",
+      "failedTest": "stops the game on a wrong answer shape, bad arguments or too many calls"
+    },
+    {
+      "name": "negate() doubles",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "1cdd9b5d2fa13854e8a511e3e6ee85b281be304bd87d8691d4e062774196c257",
+      "failedTest": "stops the game on a wrong answer shape, bad arguments or too many calls"
+    },
+    {
+      "name": "a helper result at infinity is encoded as the library holds it",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "4d97a12b1fcad0f251e49026cae45ed159aca33cae95a9d55cfc1aef3b2f06bb",
+      "failedTest": "sends the point at infinity from every helper in its one encoding, as the kit does"
+    },
+    {
+      "name": "multiply() is off by one",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "f6e458a968999ec587ebaf146da8368b1be14afa5603f9a8e1f46b450ac97f79",
+      "failedTest": "stops the game on a wrong answer shape, bad arguments or too many calls"
+    },
+    {
+      "name": "one true claim is not explained",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "ca912ed24189cb83610728d24eef991812ef8d88f9a1d9d075fb2e115df3d934",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the wrong claim is named",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "ac636c307366bf42e6631f8d5ca3cff9deb3b3dee68184141bee32110b153c82",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record swaps the premature verdict",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "eead76414978b2e309320ada2d726f4a8d43ad8170be98ab61ba2cb8d0ed0feb",
+      "failedTest": "records both batch verdicts, both weights and each opening alone with the result"
+    },
+    {
+      "name": "the record shows the premature weight twice",
+      "file": "src/challenge/premature-batch.ts",
+      "artifactSha256": "cae6a959ec3f10b7549753000290d0c914ccde73025a7983559a5752f42745ac",
+      "failedTest": "records both batch verdicts, both weights and each opening alone with the result"
+    }
+  ],
+  "allKilled": true
+}

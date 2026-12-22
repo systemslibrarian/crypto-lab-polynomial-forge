@@ -1,0 +1,156 @@
+{
+  "source": {
+    "about": "Expected values for the premature-batch Challenge. The TypeScript test (src/challenge/premature-batch.test.ts) and the kit test (python/tests/test_kit.py) both reproduce them.",
+    "computed_with": "py_ecc 8.0.0 (optimized_bls12_381, bls.point_compression) and Python hashlib SHA-256, in a separate script; no code from the lab or the kit",
+    "published_setup": "ethereum/c-kzg-4844 trusted_setup.json at commit b7e4098813e02c866d8def4e88524be8a6bedc7f, g1_monomial[0..2] and g2_monomial[0..2] (https://raw.githubusercontent.com/ethereum/c-kzg-4844/b7e4098813e02c866d8def4e88524be8a6bedc7f/bindings/node.js/test/__fixtures__/trusted_setup.json)",
+    "generators": "The standard BLS12-381 generators in the compressed ZCash encoding; they equal g1_monomial[0] and g2_monomial[0] of the published setup.",
+    "transcript": "SHA-256 transcript of src/crypto/transcript.ts as specified: state = H('crypto-lab-polynomial-forge/two-opening-batch/v1'); absorb = H(state || len(label) || label || len(data) || data) with 4-byte big-endian lengths; challenge = H(state || 0x01 || 'u') mod r",
+    "forged_w": "W1 = (setup[1] - F1 - u F2 - z2 setup[0]) / (z1 - z2), W2 = (setup[0] - W1) / u, with F_i = C - y_i setup[0]; claimed values are the true values plus 1 and plus 2",
+    "g1_encodings": "Strict 48-byte G1 decoding cases written by hand from the ZCash compressed encoding rules (compression flag required; infinity only as c0 00..00; x below p; y must exist; point in the group of r points); on-curve and subgroup facts checked with py_ecc"
+  },
+  "generators": {
+    "g1": "97f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb",
+    "g2": "93e02b6052719f607dacd3a088274f65596bd0d09920b61ab5da61bbdc7f5049334cf11213945d57e5ac7d055d042b7e024aa2b2f08f0a91260805272dc51051c6e47ad4fa403b02b4510b647ae3d1770bac0326a805bbefd48056c8c121bdb8"
+  },
+  "known_tau": {
+    "setup_g1": [
+      "97f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb",
+      "8a97089d716e1c49a8d246c49b88e2c9f578cd763b2e8c03791169adf7f81e07e9d1afe876fdf606da867b3cb5cc7fe5",
+      "95c186bb642cebed40edf0a4cceacd908250c6ffd2f2cfc5e0efa63789e5c0a999f272a2c2c0daecac649fa0af002e3f"
+    ],
+    "setup_g2": [
+      "93e02b6052719f607dacd3a088274f65596bd0d09920b61ab5da61bbdc7f5049334cf11213945d57e5ac7d055d042b7e024aa2b2f08f0a91260805272dc51051c6e47ad4fa403b02b4510b647ae3d1770bac0326a805bbefd48056c8c121bdb8",
+      "93e89004750a9b574ccb00c170efa35d13e93f7c81a0e998842a1481dffa1e504cce09f0efc2437c74b017605709b96211a544478abd8c4e36eecbec2fe54b81c3c606c57c2528822910aad01c85961bfd36d92c297921814a2336cd1ced7e5a",
+      "8735ffabdc8611da5aa9bf74986d6e343719156b70390b03c302fd83ea5393ce88ae245c3ed93776de65c66c8e7625840610c4f8ddfed4af88eb32a5049cd00cd9285e9f9883771c916718bab65dfb0ab414ff0ee7be636d7a9b55aa0db6f5a2"
+    ],
+    "setup_digest": "d78005b2e83582ba7cfe3706ee225b526fd91271995ab93713db540f43c40588",
+    "coefficients": [
+      "1437126477277902187743604479143563136848029145743272823039202438548197382826",
+      "13875246011195968699311300508589523823508102439673998024130762517637496625525",
+      "13855501725736268596265614262651617350815034713959077534162246661735843390948"
+    ],
+    "z": [
+      "17",
+      "404"
+    ],
+    "true_y": [
+      "46686293395295756040978994376605615506786602912163620797858754484957885239683",
+      "33978861365545276354393371983641691747480480506943667950538168296892799828652"
+    ],
+    "commitment": "92c274e0657a3f8c4d6d59f39ec8b685e3d8b72aebeee1f577a4d09fafc50147f2d845f5d458c28bd7d0dbf23b45a0c4",
+    "honest_w": [
+      "96c5d3129aa6b5198d22d68c9066a044cdf6179dd292b299471c6d936611eda5ff04db200366eef5b32c1f0f083b6035",
+      "8eaa8254a7eaa04885c6c3de4307a26f0db74abc1c2563bec90c555fa32c2a3e524c6a9c9621a137479672a1ad18c7c6"
+    ],
+    "claimed_y": [
+      "46686293395295756040978994376605615506786602912163620797858754484957885239684",
+      "33978861365545276354393371983641691747480480506943667950538168296892799828654"
+    ],
+    "premature_u": "17339525031145617233108616370132588931497893676741397172783603751223178368047",
+    "forged_w": [
+      "afde0ab61d005ec18c1d41e593036921dc02f9005d3ae36378ac1da2feb02689e0b5d5325f8fa21531107a90584f8ced",
+      "ab3593cf2a6f1d6ad541b2a90f122c27484286a5010be9d0cc4dba6892eb3e1f00f958be72714431767b4fd15ef920c2"
+    ],
+    "proof_bound_u": "29038740866380920124112336435404827377887098398738013615359846126749658429488",
+    "premature_weighted_witness": "97f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb",
+    "premature_weighted_claim": "8a97089d716e1c49a8d246c49b88e2c9f578cd763b2e8c03791169adf7f81e07e9d1afe876fdf606da867b3cb5cc7fe5",
+    "honest_claims_u": "2052038034229443883607177226966830891907990778064149249224053105772098101073",
+    "tau": "40581032892160558236640985511193342436189995706689070577626460586993536794282"
+  },
+  "published_setup": {
+    "setup_g1": [
+      "97f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb",
+      "ad3eb50121139aa34db1d545093ac9374ab7bca2c0f3bf28e27c8dcd8fc7cb42d25926fc0c97b336e9f0fb35e5a04c81",
+      "8029c8ce0d2dce761a7f29c2df2290850c85bdfaec2955626d7acc8864aeb01fe16c9e156863dc63b6c22553910e27c1"
+    ],
+    "setup_g2": [
+      "93e02b6052719f607dacd3a088274f65596bd0d09920b61ab5da61bbdc7f5049334cf11213945d57e5ac7d055d042b7e024aa2b2f08f0a91260805272dc51051c6e47ad4fa403b02b4510b647ae3d1770bac0326a805bbefd48056c8c121bdb8",
+      "b5bfd7dd8cdeb128843bc287230af38926187075cbfbefa81009a2ce615ac53d2914e5870cb452d2afaaab24f3499f72185cbfee53492714734429b7b38608e23926c911cceceac9a36851477ba4c60b087041de621000edc98edada20c1def2",
+      "b5337ba0ce5d37224290916e268e2060e5c14f3f9fc9e1ec3af5a958e7a0303122500ce18f1a4640bf66525bd10e763501fe986d86649d8d45143c08c3209db3411802c226e9fe9a55716ac4a0c14f9dcef9e70b2bb309553880dc5025eab3cc"
+    ],
+    "setup_digest": "3dda1dc10705c9d6e2b77e8a1c7bea17676cb85a3da0fc67f0f38e0b8f447b8f",
+    "coefficients": [
+      "3",
+      "2",
+      "1"
+    ],
+    "z": [
+      "2",
+      "5"
+    ],
+    "true_y": [
+      "11",
+      "38"
+    ],
+    "commitment": "96d93cbb5c783c7df5a09f843680a09dde546d7f6c08529c175ec6ad404a3f6dd9aba04ddd67e34659079bec790d6b09",
+    "honest_w": [
+      "a78c0a03d8a928d9ea3c85091be0386ead61841c3c943bbdffbda88cfcf0bee51512447ba93015fbf4950e5efc1e5dfd",
+      "97e3b8df5787aeaee99060f1ffc31f73ec719bd9a8cf1afed131c05871d8ba9bedd8422732ebabbf2a905443bf95bde0"
+    ],
+    "claimed_y": [
+      "12",
+      "40"
+    ],
+    "premature_u": "35462321449706363355338759957300753199207298183729243218372779249172043234020",
+    "forged_w": [
+      "8449ddbceb874c3b6117b34132746b5e6a1f7135a03cfbd624d99923c3a72482790bd71bad21a96d19628bae1e9f683e",
+      "99e2ab5b932e6b9e875685275ac26a046ba38c96e4e2d49ede60ec9438832e4e9770694c4a1750643001f66a614e5795"
+    ],
+    "proof_bound_u": "6829623026386640238178752796390729511292600346146132133688041996582375175894",
+    "premature_weighted_witness": "97f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb",
+    "premature_weighted_claim": "ad3eb50121139aa34db1d545093ac9374ab7bca2c0f3bf28e27c8dcd8fc7cb42d25926fc0c97b336e9f0fb35e5a04c81",
+    "honest_claims_u": "36434305978468330511884004120234348887900143802595311946488699816060524245379"
+  },
+  "g1_encodings": [
+    {
+      "case": "the generator",
+      "hex": "97f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb",
+      "valid": true
+    },
+    {
+      "case": "the generator with the other sign bit (minus the generator)",
+      "hex": "b7f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb",
+      "valid": true
+    },
+    {
+      "case": "the point at infinity",
+      "hex": "c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "valid": true
+    },
+    {
+      "case": "infinity with the sign bit set",
+      "hex": "e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "valid": false
+    },
+    {
+      "case": "infinity with a nonzero byte",
+      "hex": "c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "valid": false
+    },
+    {
+      "case": "no compression flag",
+      "hex": "17f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb",
+      "valid": false
+    },
+    {
+      "case": "x equal to the field prime",
+      "hex": "9a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab",
+      "valid": false
+    },
+    {
+      "case": "x = 1: no point has this x",
+      "hex": "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "valid": false
+    },
+    {
+      "case": "x = 4: on the curve, outside the group of r points",
+      "hex": "800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004",
+      "valid": false
+    },
+    {
+      "case": "all bytes 0xff",
+      "hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "valid": false
+    }
+  ]
+}

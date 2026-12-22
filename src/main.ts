@@ -8,6 +8,7 @@ import { actBatch } from './ui/act-batch.js'
 import { actCompare, actGroth16 } from './ui/act-compare.js'
 import { invalidCoefficients, invalidPoint, subscribe } from './ui/state.js'
 import { el } from './ui/dom.js'
+import { mountPolynomialForgeChallenge } from './student-challenge.js'
 
 const found = document.querySelector<HTMLDivElement>('#app')
 if (!found) throw new Error('App root #app was not found.')
@@ -35,6 +36,7 @@ function mount(): void {
   })
   const main = el('main', { id: 'main', 'aria-label': 'Polynomial Forge' }, [
     heroSection(),
+    challengeCallout(),
     introCard(),
     scopeCard(),
     actCommit(),
@@ -48,8 +50,34 @@ function mount(): void {
     failureCodeCard(),
   ])
   root.appendChild(main)
+  // The Challenge comes after every exhibit and before the footer. It is built once and never
+  // drawn again, so a student's program is never thrown away.
+  const challenge = el('section', { id: 'challenge', class: 'challenge-shell', 'aria-label': 'Challenge' })
+  root.appendChild(challenge)
   root.appendChild(scriptureFooter())
+  mountPolynomialForgeChallenge(challenge)
+  openChallengeLinks(challenge)
   document.documentElement.dataset.appReady = 'true'
+}
+
+/** The link to the Challenge, directly after the hero. */
+function challengeCallout(): HTMLElement {
+  return el('aside', { class: 'challenge-callout', 'aria-label': 'Student challenge' }, [
+    el('a', { href: '#challenge', text: '🎯 Challenge — write your own attack in Python and measure it →' }),
+  ])
+}
+
+/** The section is built by script, so a link to it is followed again once it exists. */
+function openChallengeLinks(challenge: HTMLElement): void {
+  const open = (): void => {
+    // Earlier Challenge links in the Crypto Lab catalog used these two names.
+    if (location.hash === '#student-adversary' || location.hash === '#attack-challenge') {
+      history.replaceState(null, '', `${location.pathname}${location.search}#challenge`)
+    }
+    if (location.hash === '#challenge') challenge.scrollIntoView({ block: 'start' })
+  }
+  open()
+  window.addEventListener('hashchange', open)
 }
 
 try {

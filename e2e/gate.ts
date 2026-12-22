@@ -283,7 +283,11 @@ export async function boot(page: Page, theme: 'dark'): Promise<void> {
   // into a named failure naming the locator.
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  // The top frame only: the Challenge runs Python in a sandboxed frame, where localStorage throws.
+  await page.addInitScript((t) => {
+    if (window.top !== window) return;
+    localStorage.setItem('theme', t);
+  }, theme);
   /* Not page.goto: a suite that navigates and starts asserting cannot
    * tell this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');
@@ -986,4 +990,17 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
 
   await page.locator('#degree-run').focus();
   await scanAt('a primary button focused');
+
+  // ── The Challenge: a finished batch with every folded part open, then a stopped run ──
+  // Neither program prints anything, so the shared output box stays closed (landmark-unique).
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('Challenge: the worked solution measured over ten fresh games');
+  await page.locator('#student-code').fill('def forge(oracle) -> tuple[bytes, bytes]:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('Challenge: a run stopped by an error in the program');
 }

@@ -6,6 +6,7 @@ import { defineConfig, devices } from '@playwright/test'
  *
  *   a11y.spec.ts    the axe + arithmetic-contrast + non-text WCAG A/AA gate
  *   claims.spec.ts  the claims suite: does the page tell the truth
+ *   challenge.spec.ts  the Python Challenge panel, run in the claims project
  *
  * Port 4696 is unique to this lab across the fleet, in committed state, and is
  * never the Vite default 4173. With 190 labs side by side a shared port means
@@ -31,7 +32,7 @@ export default defineConfig({
     },
     {
       name: 'claims',
-      testMatch: /claims\.spec\.ts/,
+      testMatch: /(claims|challenge)\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], colorScheme: 'dark' },
     },
   ],

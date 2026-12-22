@@ -43,6 +43,10 @@ field of BLS12-381:
 | **IPA** (inner-product argument; Bootle et al. 2016, Bünz et al. 2018) | Bulletproofs / Halo-style systems | transparent | logarithmic | linear | no |
 | **FRI** (Ben-Sasson et al. 2018) | STARK-style systems | transparent | polylogarithmic | polylogarithmic | conjectured (hash-based) |
 
+**The Challenge.** At the end of the page you write one attack yourself, in Python: two false
+KZG openings whose errors cancel in a batch check that drew its weight before it saw the proof
+points. The proof-bound verifier, which hashes the proof points too, refuses the same answer.
+
 **The problem.** A proof about a computation gets turned into a handful of claims about
 polynomials. Somebody has to make those claims short and checkable without handing over the
 polynomial. That is what a polynomial commitment does, and it is why changing the commitment scheme
@@ -112,6 +116,46 @@ pairing checks, both attacks, the inner-product argument, and FRI.
    post-quantum status.
 7. **Why Groth16 is not on the list.** The contrast between a monolithic SNARK with a
    circuit-specific structured reference string and a polynomial-IOP-plus-commitment design.
+8. **Challenge.** Build the two-opening batch forgery of the last-challenge exhibit in Python and
+   measure how often it works over fresh games. See the next section.
+
+---
+
+## Challenge: two false openings that pass one early batch check
+
+The panel after the last exhibit runs your Python program in the page (or on your own computer
+with the Python kit, `polynomial-forge-python-kit.zip`). Every game makes a new public setup
+from a fresh secret τ, a new secret polynomial p of degree 2 and two new opening points z1 and z2
+(different whole numbers from 1 to 999).
+
+- **What your program receives.** `oracle.info()` gives the setup points [1]G, [τ]G and [τ²]G
+  (never τ), the commitment C, z1 and z2, the true values p(z1) and p(z2), and the honest proof
+  points. `oracle.claim(y1, y2)` fixes your two claimed values, once per game, and returns the
+  weight u that the premature batch verifier will use. `oracle.add`, `oracle.negate` and
+  `oracle.multiply` do G1 arithmetic with the lab's own library; they are free, up to 64 calls
+  together with `info()`. Numbers travel as 32 bytes, big-endian; points as 48 bytes.
+- **What it returns.** `def forge(oracle) -> tuple[bytes, bytes]`: the two proof points
+  `return w1, w2`.
+- **How a game is won.** The premature batch verifier (`verifyBatch(srs, pair, false)` in
+  `src/crypto/batch.ts`) accepts, both claimed values are false, and the proof-bound verifier
+  (`verifyBatch(srs, pair, true)`) refuses the same two openings. Each opening alone is checked
+  with `verify` and reported; for a false claim it fails unless someone knows τ. A second claim,
+  a 65th free call, a malformed value, a missing claim or a wrong return type is an error, never
+  a win.
+- **Predicted results.** The worked solution chooses W1 + u·W2 = G, so that the right side of the
+  check is the public point [τ]G, and solves for W1 and W2: 100% of games. The starter claims
+  false values but returns the honest proofs: 0%. The control, the solution with u replaced by 1,
+  wins 0%. Without u, a pair of proof points satisfies the weighted equation for at most one
+  weight, so a program without the idea wins with probability about 2⁻²⁵⁴.
+- **The kit.** `python/` holds the starter, the worked solution, `oracle.py` (an independent
+  Python version of both verifiers), `run_game.py`, a plain-Python BLS12-381 module for this
+  classroom game only, a fixture and its tests. The kit has no pairing: its referee made the
+  setup, still knows τ, and checks each pairing equation e(X, [1]₂) = e(W, [τ]₂) in the
+  equivalent form X = τ·W. It runs on Python 3.10 or newer with nothing to install.
+- **Sources.** The lab's own `forgePrematureBatch` and the paper it follows, *The Last Challenge
+  Attack on Fiat-Shamir in KZG-based SNARKs*,
+  [doi:10.1007/978-3-032-36694-8_24](https://doi.org/10.1007/978-3-032-36694-8_24)
+  ([ePrint 2024/398](https://eprint.iacr.org/2024/398)).
 
 ---
 
@@ -281,7 +325,16 @@ npm run test:claims  # the claims suite: does the page tell the truth
 
 ## Build & Verify
 
-Vite + TypeScript, static, no backend. `npm test` runs **311 unit tests** across 12 files.
+Vite + TypeScript, static, no backend. `npm test` runs the Python kit's **11 tests** and then
+**324 unit tests** across 14 files.
+
+**The Challenge.** `src/challenge/premature-batch.test.ts` (10 tests) reproduces a fixture computed
+with py_ecc and Python's `hashlib`, including the first three powers of the published EIP-4844
+setup, on which the real pairing accepts the false pair. `npm run test:challenge-mutations` applies
+49 deliberate mistakes to the game, one at a time, and each is caught by a named test.
+`e2e/challenge.spec.ts` (13 browser tests) runs the starter, the control and the worked solution
+in the page and checks the panel with axe at three widths; `npm run test:claims` includes it. The
+accessibility gate below also scans a finished and a stopped Challenge.
 
 **Last-challenge batch exhibit.** The separate two-opening example implements the
 linear system in [The Last Challenge Attack on Fiat-Shamir in KZG-based SNARKs](https://eprint.iacr.org/2024/398),
