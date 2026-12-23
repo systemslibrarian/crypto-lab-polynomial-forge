@@ -81,13 +81,18 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
+/* The page's one column: #app (hero, strip, exhibits, Challenge), then Further
+   reading, Related demos and the verse, all on the same left and right edges. */
+.page-column {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(0.9rem, 3vw, 2rem);
+}
+
 /* Base element rules are scoped to #app so they cannot fight the always-dark
    shared top bar, which carries its own palette. */
 #app {
   display: block;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 0 clamp(0.9rem, 3vw, 2rem) 4rem;
 }
 
 #app:focus {
@@ -224,10 +229,76 @@ body {
   }
   /* In a column flex container `flex-basis` sizes the HEIGHT, so the title
      block's cross size falls back to fit-content and can exceed the container.
-     Capping it is the other half of the reflow fix above. */
+     Capping it is the other half of the reflow fix above. The row basis of
+     22rem would also be read as a height and leave dead space under the
+     title, so it is reset here, as in the shared hero (template 3.1). */
   .cl-hero-main {
+    flex-basis: auto;
+    min-width: 0;
     max-width: 100%;
   }
+}
+
+/* ---------- exhibit strip (the shared layout) ----------
+   The jump menu under the hero: one numbered link per exhibit, then the
+   Challenge. --strip-line is the cell boundary, the lab's control border
+   (--line: 3.8:1 on a cell, 3.5:1 on a hovered cell, 4.1:1 on the page). Each
+   cell draws its own top and left line; the list draws the right and bottom
+   edge. The rules carry #app so they outrank the page's #app list and link
+   rules, and keep the focus ring inside the cell, where the list cannot clip it. */
+#app .exhibit-strip { --strip-line: var(--line); margin: 1.25rem 0; }
+#app .exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+#app .exhibit-strip > ol > li { display: flex; margin: 0; }
+#app .exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+#app .exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
+#app .exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); color: var(--text); }
+#app .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+#app .exhibit-strip-item[aria-selected="true"],
+#app .exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+#app .exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
+@media (max-width: 760px) {
+  #app .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  #app .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* A strip link lands its exhibit just under the sticky top bar. */
+#app main > section.card[id] {
+  scroll-margin-top: 5rem;
 }
 
 /* ---------- cards and acts ---------- */
@@ -837,22 +908,6 @@ details.deep p:last-child {
   padding-left: 0;
 }
 
-/* ---------- scripture footer ---------- */
-
-.scripture-footer {
-  border-top: 1px solid var(--line);
-  margin-top: 2.5rem;
-  padding-top: 1.2rem;
-  text-align: center;
-}
-
-.scripture-footer p {
-  color: var(--text-muted) !important;
-  font-size: 0.85rem;
-  margin: 0 auto !important;
-  max-width: 60ch;
-}
-
 /* ---------- motion ---------- */
 
 /*
@@ -887,23 +942,47 @@ details.deep p:last-child {
 .curve-status-notice li+li,.curve-reading li+li{margin-top:.75rem;}
 .curve-status-notice a,.curve-reading a{overflow-wrap:anywhere;}
 .curve-reading{color:var(--text);text-align:left;}
+/* The dated notice opens the exhibits, after the hero, the callout and the strip, spaced like a card. */
+main > .curve-status-notice{margin:0 0 1.25rem;}
+/* The curve status sources close the exhibits, in a box like theirs. */
+main > .curve-reading{margin:0 0 1.25rem;padding:clamp(0.9rem,2.4vw,1.4rem);border:1px solid var(--line);border-radius:12px;background-color:var(--surface-2);}
+main > .curve-reading > :last-child{margin-bottom:0;}
 
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* ---------- the end of the page: Further reading, Related demos, the verse ---------- */
+
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--surface);
-  color: var(--text);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
-#further-reading li + li { margin-top: 0.9rem; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--text-dim); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}
 
 /* ---------- Student Challenge (the shared panel brings its own stylesheet) ---------- */
 

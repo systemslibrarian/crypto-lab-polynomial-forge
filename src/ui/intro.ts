@@ -23,16 +23,25 @@ export function heroSection(): HTMLElement {
       }),
     ]),
   ])
+  return header
+}
+
+/**
+ * The dated curve status notice. It opens the exhibits, after the hero, the Challenge callout and
+ * the exhibit strip. Dismissing it hides it for this page view and moves focus to the page title.
+ */
+export function curveStatusNotice(): DocumentFragment {
+  const fragment = document.createDocumentFragment()
   const template = document.querySelector<HTMLTemplateElement>('#curve-status-template')
-  if (template) header.appendChild(template.content.cloneNode(true))
-  header.querySelector('#curve-status-dismiss')?.addEventListener('click', () => {
-    const notice = header.querySelector<HTMLElement>('#curve-status-2026-12')
+  if (template) fragment.appendChild(template.content.cloneNode(true))
+  fragment.querySelector('#curve-status-dismiss')?.addEventListener('click', () => {
+    const notice = document.querySelector<HTMLElement>('#curve-status-2026-12')
     if (notice) notice.hidden = true
-    const heading = header.querySelector('h1')
+    const heading = document.querySelector<HTMLElement>('.cl-hero h1')
     heading?.setAttribute('tabindex', '-1')
     heading?.focus()
   })
-  return header
+  return fragment
 }
 
 export function introCard(): HTMLElement {
@@ -167,13 +176,10 @@ export function failureCodeCard(): HTMLElement {
   )
 }
 
-export function scriptureFooter(): HTMLElement {
-  const footer = el('footer', { class: 'scripture-footer' }, [
-    el('p', {
-      text: 'So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31',
-    }),
-  ])
+/** The curve status sources, which close the exhibits. The page's footer holds the verse alone. */
+export function curveStatusSources(): DocumentFragment {
+  const fragment = document.createDocumentFragment()
   const reading = document.querySelector<HTMLTemplateElement>('#curve-reading-template')
-  if (reading) footer.prepend(reading.content.cloneNode(true))
-  return footer
+  if (reading) fragment.appendChild(reading.content.cloneNode(true))
+  return fragment
 }

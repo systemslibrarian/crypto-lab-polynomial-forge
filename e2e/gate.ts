@@ -722,8 +722,9 @@ export async function scan(page: Page, label: string): Promise<void> {
   // one `<nav>` inside it, then a `<div id="app">` holding one `<main>`, a
   // `<header class="cl-hero">` that the shared bar's script demotes to
   // `role="group"` so it does not become a second banner, an
-  // `<aside class="cl-hero-why">` nested inside that hero, and a `<footer>`
-  // that is a sibling of `<main>` rather than a child of it.
+  // `<aside class="cl-hero-why">` nested inside that hero, an exhibit strip
+  // `<nav>` and the Further reading and Related demos landmarks beside the
+  // bar's, and a `<footer>` that sits after `<main>` rather than inside it.
   const wcag = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   const landmarks = await new AxeBuilder({ page })
     .withRules([
