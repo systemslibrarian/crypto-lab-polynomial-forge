@@ -36,6 +36,121 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
       "note": null
+    },
+    {
+      "doi": "10.1109/sp.2015.25",
+      "title": "Secure Sampling of Public Parameters for Succinct Zero Knowledge Proofs",
+      "authors": [
+        "Eli Ben-Sasson",
+        "Alessandro Chiesa",
+        "Matthew Green",
+        "Eran Tromer",
+        "Madars Virza"
+      ],
+      "year": 2015,
+      "publicationDate": "2015-05-01",
+      "venue": "2015 IEEE Symposium on Security and Privacy",
+      "publisher": "IEEE Computer Society",
+      "pages": "287-304",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2015.25",
+      "catalogId": "CL18435",
+      "citation": "Eli Ben-Sasson, Alessandro Chiesa, Matthew Green, Eran Tromer, Madars Virza. Secure Sampling of Public Parameters for Succinct Zero Knowledge Proofs. IEEE Symposium on Security and Privacy 2015, pp. 287–304, 2015.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1145/3576915.3623127",
+      "title": "On the Security of KZG Commitment for VSS",
+      "authors": [
+        "Atsuki Momose",
+        "Sourav Das",
+        "Ling Ren"
+      ],
+      "year": 2023,
+      "publicationDate": "2023-11-15",
+      "venue": "Proceedings of the 2023 ACM SIGSAC Conference on Computer and Communications Security",
+      "publisher": "Association for Computing Machinery",
+      "pages": "2561-2575",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3576915.3623127",
+      "catalogId": "EP2023-1350",
+      "citation": "Atsuki Momose, Sourav Das, Ling Ren. On the Security of KZG Commitment for VSS. ACM CCS 2023, pp. 2561–2575, 2023.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/978-3-032-36694-8_24",
+      "title": "Short Paper: The Last Challenge Attack on Fiat-Shamir in KZG-based SNARKs",
+      "authors": [
+        "Oana Ciobotaru",
+        "Maxim Peter",
+        "Vesselin Velichkov"
+      ],
+      "year": 2027,
+      "publicationDate": "2027-02-02",
+      "venue": "Lecture Notes in Computer Science",
+      "publisher": "Springer Science+Business Media",
+      "pages": "439-449",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-032-36694-8_24",
+      "catalogId": "CL102",
+      "citation": "Oana Ciobotaru, Maxim Peter, Vesselin Velichkov. Short Paper: The Last Challenge Attack on Fiat-Shamir in KZG-based SNARKs. Lecture Notes in Computer Science, pp. 439–449, 2027; first published as IACR ePrint 2024/398, 2024.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1109/sp46215.2023.10179408",
+      "title": "Weak Fiat-Shamir Attacks on Modern Proof Systems",
+      "authors": [
+        "Quang Dao",
+        "Jim Miller",
+        "Opal Wright",
+        "Paul Grubbs"
+      ],
+      "year": 2023,
+      "publicationDate": "2023-05-01",
+      "venue": "2023 IEEE Symposium on Security and Privacy (SP)",
+      "publisher": "IEEE Computer Society",
+      "pages": "199-216",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp46215.2023.10179408",
+      "catalogId": "EP2023-0691",
+      "citation": "Quang Dao, Jim Miller, Opal Wright, Paul Grubbs. Weak Fiat-Shamir Attacks on Modern Proof Systems. IEEE Symposium on Security and Privacy 2023, pp. 199–216, 2023.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1109/sp.2018.00020",
+      "title": "Bulletproofs: Short Proofs for Confidential Transactions and More",
+      "authors": [
+        "Benedikt Bünz",
+        "Jonathan Bootle",
+        "Dan Boneh",
+        "Andrew Poelstra",
+        "Pieter Wuille",
+        "Greg Maxwell"
+      ],
+      "year": 2018,
+      "publicationDate": "2018-05-01",
+      "venue": "2018 IEEE Symposium on Security and Privacy (SP)",
+      "publisher": "IEEE Computer Society",
+      "pages": "315-334",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2018.00020",
+      "catalogId": "CL267",
+      "citation": "Benedikt Bünz, Jonathan Bootle, Dan Boneh, Andrew Poelstra, Pieter Wuille, Greg Maxwell. Bulletproofs: Short Proofs for Confidential Transactions and More. IEEE Symposium on Security and Privacy 2018, pp. 315–334, 2018.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.4230/lipics.itcs.2020.5",
+      "title": "DEEP-FRI: Sampling Outside the Box Improves Soundness",
+      "authors": [
+        "Eli Ben-Sasson",
+        "Lior Goldberg",
+        "Swastik Kopparty",
+        "Shubhangi Saraf"
+      ],
+      "year": 2019,
+      "publicationDate": "2019-03-28",
+      "venue": "DROPS (Schloss Dagstuhl – Leibniz Center for Informatics)",
+      "publisher": "Schloss Dagstuhl – Leibniz Center for Informatics",
+      "pages": "5:1-5:32",
+      "metadataSource": "https://api.openalex.org/works/doi:10.4230/lipics.itcs.2020.5",
+      "catalogId": "EP2019-0336",
+      "citation": "Eli Ben-Sasson, Lior Goldberg, Swastik Kopparty, Shubhangi Saraf. DEEP-FRI: Sampling Outside the Box Improves Soundness. ITCS 2020, pp. 5:1–5:32, 2020.",
+      "checkedUtc": "2026-12-23"
     }
   ]
 }

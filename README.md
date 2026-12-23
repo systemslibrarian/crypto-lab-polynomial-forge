@@ -304,25 +304,6 @@ npm run test:claims  # the claims suite: does the page tell the truth
 
 ---
 
-## Related Demos
-
-- **[Pairing Gate](https://systemslibrarian.github.io/crypto-lab-pairing-gate/)** — the BLS12-381
-  pairing itself, taken apart. This lab uses it; that one explains it.
-- **[Bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/)** — the
-  inner-product argument in its more famous job, proving ranges.
-- **[STARK Tower](https://systemslibrarian.github.io/crypto-lab-stark-tower/)** — FRI as the engine
-  of a STARK rather than as a standalone commitment.
-- **[SNARK Arena](https://systemslibrarian.github.io/crypto-lab-snark-arena/)** — Groth16 end to
-  end, which is the system Exhibit 7 contrasts against.
-- **[Frozen Heart](https://systemslibrarian.github.io/crypto-lab-frozen-heart/)** — what happens
-  when a Fiat-Shamir transcript absorbs too little.
-- **[Commit Gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/)** — commitment
-  schemes at their simplest, hiding and binding on a single value.
-- **[Context Ward](https://systemslibrarian.github.io/crypto-lab-context-ward/)** — the same shape
-  as Exhibit 4 in a different setting: every check green, the system owned anyway.
-
----
-
 ## Build & Verify
 
 Vite + TypeScript, static, no backend. `npm test` runs the Python kit's **11 tests** and then
@@ -412,9 +393,30 @@ one pairing per power to audit, which is why the degree-128 option takes a few s
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **KZG commitment construction.** Aniket Kate, Gregory M. Zaverucha, Ian Goldberg. Constant-Size Commitments to Polynomials and Their Applications. ASIACRYPT 2010, pp. 177–194, 2010. [doi:10.1007/978-3-642-17373-8_11](https://doi.org/10.1007/978-3-642-17373-8_11). The original polynomial-commitment construction paper.
+- **Multi-party setup ceremony.** Eli Ben-Sasson, Alessandro Chiesa, Matthew Green, Eran Tromer, Madars Virza. Secure Sampling of Public Parameters for Succinct Zero Knowledge Proofs. IEEE Symposium on Security and Privacy 2015, pp. 287–304, 2015. [doi:10.1109/sp.2015.25](https://doi.org/10.1109/sp.2015.25). Shows how several parties can generate a SNARK's public parameters so that one honest party is enough, and why leaked setup randomness lets a malicious party produce convincing proofs of false statements: the trust model of the ceremony exhibit and the toxic-waste attack.
+- **Degree binding missing from KZG.** Atsuki Momose, Sourav Das, Ling Ren. On the Security of KZG Commitment for VSS. ACM CCS 2023, pp. 2561–2575, 2023. [doi:10.1145/3576915.3623127](https://doi.org/10.1145/3576915.3623127). Points out that plain KZG does not guarantee that the committed polynomial has the claimed degree, and adds a degree-binding version under the strong Diffie-Hellman assumption: the gap behind the exhibit The degree bound nobody checked.
+- **Last-challenge attack on KZG batching.** Oana Ciobotaru, Maxim Peter, Vesselin Velichkov. Short Paper: The Last Challenge Attack on Fiat-Shamir in KZG-based SNARKs. Lecture Notes in Computer Science, pp. 439–449, 2027; first published as IACR ePrint 2024/398, 2024. [doi:10.1007/978-3-032-36694-8_24](https://doi.org/10.1007/978-3-032-36694-8_24). The source of the last-challenge exhibit and the Challenge, in which a batch weight drawn before the proof points are fixed lets two false KZG openings pass one check; the page follows its linear-system attack (Section 4.1).
+- **Weak Fiat-Shamir attacks.** Quang Dao, Jim Miller, Opal Wright, Paul Grubbs. Weak Fiat-Shamir Attacks on Modern Proof Systems. IEEE Symposium on Security and Privacy 2023, pp. 199–216, 2023. [doi:10.1109/sp46215.2023.10179408](https://doi.org/10.1109/sp46215.2023.10179408). Finds 30 weak Fiat-Shamir implementations across 12 proof systems and develops knowledge-soundness attacks on four of them, Bulletproofs and Plonk included: the same kind of mistake as the last-challenge exhibit, a challenge that does not hash everything it should.
+- **Bulletproofs inner-product argument.** Benedikt Bünz, Jonathan Bootle, Dan Boneh, Andrew Poelstra, Pieter Wuille, Greg Maxwell. Bulletproofs: Short Proofs for Confidential Transactions and More. IEEE Symposium on Security and Privacy 2018, pp. 315–334, 2018. [doi:10.1109/sp.2018.00020](https://doi.org/10.1109/sp.2018.00020). Proofs of logarithmic size with no trusted setup and linear-time verification, building on Bootle et al. (EUROCRYPT 2016): the construction behind the IPA commitment that the three-scheme comparison measures.
+- **Out-of-domain sampling in FRI (DEEP-FRI).** Eli Ben-Sasson, Lior Goldberg, Swastik Kopparty, Shubhangi Saraf. DEEP-FRI: Sampling Outside the Box Improves Soundness. ITCS 2020, pp. 5:1–5:32, 2020. [doi:10.4230/lipics.itcs.2020.5](https://doi.org/10.4230/lipics.itcs.2020.5). Has the verifier sample one point outside the evaluation domain and improves on the soundness of FRI: the out-of-domain opening point that the FRI row of the three-scheme comparison uses.
 - **SHA-256 component.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The defining hash-function specification for the local component.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Pairing Gate](https://systemslibrarian.github.io/crypto-lab-pairing-gate/)
+- [Bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/)
+- [STARK Tower](https://systemslibrarian.github.io/crypto-lab-stark-tower/)
+- [SNARK Arena](https://systemslibrarian.github.io/crypto-lab-snark-arena/)
+- [Frozen Heart](https://systemslibrarian.github.io/crypto-lab-frozen-heart/)
+- [Commit Gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/)
+
+<!-- END GENERATED RELATED DEMOS -->
