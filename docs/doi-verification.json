@@ -91,7 +91,8 @@
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-032-36694-8_24",
       "catalogId": "CL102",
       "citation": "Oana Ciobotaru, Maxim Peter, Vesselin Velichkov. Short Paper: The Last Challenge Attack on Fiat-Shamir in KZG-based SNARKs. Lecture Notes in Computer Science, pp. 439–449, 2027; first published as IACR ePrint 2024/398, 2024.",
-      "checkedUtc": "2026-12-23"
+      "checkedUtc": "2026-12-23",
+      "note": "Catalog row CL102 is the IACR ePrint 2024/398 version (2024, no DOI). This DOI is the published short paper, with the title prefix \"Short Paper:\", which the lab's Challenge already cites. OpenAlex has no abstract for it; the note follows the lab's own source citation (Section 4.1, equation (11))."
     },
     {
       "doi": "10.1109/sp46215.2023.10179408",
@@ -131,7 +132,8 @@
       "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2018.00020",
       "catalogId": "CL267",
       "citation": "Benedikt Bünz, Jonathan Bootle, Dan Boneh, Andrew Poelstra, Pieter Wuille, Greg Maxwell. Bulletproofs: Short Proofs for Confidential Transactions and More. IEEE Symposium on Security and Privacy 2018, pp. 315–334, 2018.",
-      "checkedUtc": "2026-12-23"
+      "checkedUtc": "2026-12-23",
+      "note": "Catalog row CL267 is the IACR ePrint 2017/1066 version (2017, no DOI). This DOI is the IEEE S&P 2018 paper with the same title and authors."
     },
     {
       "doi": "10.4230/lipics.itcs.2020.5",
@@ -150,7 +152,8 @@
       "metadataSource": "https://api.openalex.org/works/doi:10.4230/lipics.itcs.2020.5",
       "catalogId": "EP2019-0336",
       "citation": "Eli Ben-Sasson, Lior Goldberg, Swastik Kopparty, Shubhangi Saraf. DEEP-FRI: Sampling Outside the Box Improves Soundness. ITCS 2020, pp. 5:1–5:32, 2020.",
-      "checkedUtc": "2026-12-23"
+      "checkedUtc": "2026-12-23",
+      "note": "OpenAlex dates this record 2019-03-28, the year of the catalog row (ePrint 2019/336). The DOI is the ITCS 2020 proceedings paper (LIPIcs volume 151), so the citation gives 2020."
     }
   ]
 }

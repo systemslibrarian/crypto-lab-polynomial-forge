@@ -13,7 +13,7 @@
     "doi": "10.1109/sp.2015.25",
     "catalogId": "CL18435",
     "checkedUtc": "2026-12-23",
-    "note": "Shows how several parties can generate a SNARK's public parameters so that one honest party is enough, and why leaked setup randomness lets a malicious party produce convincing proofs of false statements: the trust model of the ceremony exhibit and the toxic-waste attack."
+    "note": "Shows how several parties can generate a SNARK's public parameters so that one honest party is enough, and warns that leaked setup randomness may let a malicious party produce convincing proofs of false statements: the trust model of the ceremony exhibit and the toxic-waste attack."
   },
   {
     "label": "Degree binding missing from KZG",
