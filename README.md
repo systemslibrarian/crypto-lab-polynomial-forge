@@ -306,7 +306,7 @@ npm run test:claims  # the claims suite: does the page tell the truth
 
 ## Build & Verify
 
-Vite + TypeScript, static, no backend. `npm test` runs the Python kit's **11 tests** and then
+Vite + TypeScript, static, no backend. `npm test` runs the Python kit's **18 tests** and then
 **324 unit tests** across 14 files.
 
 **The Challenge.** `src/challenge/premature-batch.test.ts` (10 tests) reproduces a fixture computed
